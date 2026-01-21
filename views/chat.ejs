@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Syllabus Chatbot</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-8">
+
+  <div class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+
+    <h2 class="text-xl font-bold mb-4">📘 Syllabus Chatbot</h2>
+
+    <form action="/chat" method="POST" class="space-y-4">
+      <input
+        type="text"
+        name="question"
+        placeholder="Ask a question..."
+        class="w-full border p-2 rounded"
+        required
+      />
+      <button
+        type="submit"
+        class="bg-blue-600 text-white px-4 py-2 rounded w-full"
+      >
+        Ask
+      </button>
+    </form>
+
+    <% if (question || answer) { %>
+      <div class="mt-4">
+        <% if (question) { %>
+          <p><strong>You:</strong> <%= question %></p>
+        <% } %>
+
+        <% if (answer) { %>
+          <p class="mt-2"><strong>Bot:</strong> <%= answer %></p>
+        <% } %>
+      </div>
+    <% } %>
+
+  </div>
+
+</body>
+</html>
